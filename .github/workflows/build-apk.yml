@@ -1,4 +1,4 @@
-@'
+$yaml = @'
 name: Build Ingredo APK
 
 on:
@@ -46,4 +46,6 @@ jobs:
         with:
           name: Ingredo-App-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-'@ | Set-Content -Path ".github\workflows\build-apk.yml" -Encoding UTF8
+'@
+New-Item -ItemType Directory -Force -Path ".github\workflows" | Out-Null
+[System.IO.File]::WriteAllText("$PWD\.github\workflows\build-apk.yml", $yaml.Replace("`r`n", "`n"), [System.Text.UTF8Encoding]::new($false))
