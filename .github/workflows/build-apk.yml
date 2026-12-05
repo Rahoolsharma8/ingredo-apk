@@ -1,4 +1,4 @@
-$cleanYaml = @'
+
 name: Build Ingredo APK
 
 on:
